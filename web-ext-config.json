@@ -1,0 +1,13 @@
+{
+  "sourceDir": ".",
+  "artifactsDir": "web-ext-artifacts",
+  "ignore": [
+    "web-ext-artifacts/**",
+    "node_modules/**",
+    "*.zip",
+    "test-page.html"
+  ],
+  "run": {
+    "startUrl": "https://example.com"
+  }
+}

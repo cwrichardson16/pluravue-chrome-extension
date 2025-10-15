@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "PluraVue Fax Integration",
+  "version": "1.0.0",
+  "description": "Send specialist referral faxes directly from your EHR through PluraVue Software",
+  "permissions": ["activeTab", "identity", "storage"],
+  "host_permissions": ["https://your-cloudfront-domain.cloudfront.net/*", "http://localhost:*/*", "https://localhost:*/*"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["floating-button.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon_16.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  }
+}

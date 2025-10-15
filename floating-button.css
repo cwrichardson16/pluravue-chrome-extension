@@ -1,0 +1,602 @@
+/* PluraVue Floating Button Styles */
+
+.pluravue-floating-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.pluravue-floating-logo {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+.pluravue-floating-logo:hover {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.pluravue-floating-logo:active {
+    transform: translateY(0) scale(1);
+}
+
+.pluravue-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: high-quality;
+    image-rendering: auto;
+    image-rendering: crisp-edges;
+}
+
+.pluravue-floating-logo:hover .pluravue-logo-img {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Popup Styles */
+.pluravue-popup {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    max-height: 600px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e1e5e9;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    cursor: move;
+    will-change: transform;
+}
+
+.pluravue-popup.pluravue-dragging {
+    transition: none;
+    cursor: grabbing;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.pluravue-popup-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.pluravue-popup-header {
+    background: white;
+    border-bottom: 1px solid #e1e5e9;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.pluravue-popup-header:hover {
+    background: #f8f9fa;
+}
+
+.pluravue-popup.pluravue-dragging .pluravue-popup-header {
+    background: #f0f4f8;
+    cursor: grabbing;
+}
+
+.pluravue-popup-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.pluravue-header-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.pluravue-close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #6b7280;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.pluravue-close-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.pluravue-popup-content {
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.pluravue-form-section {
+    padding: 16px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.pluravue-form-section:last-of-type {
+    border-bottom: none;
+}
+
+.pluravue-form-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.pluravue-form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pluravue-form-row .pluravue-form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.pluravue-form-group {
+    margin-bottom: 12px;
+}
+
+.pluravue-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.pluravue-form-group label {
+    display: block;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 5px;
+    font-size: 12px;
+}
+
+.pluravue-form-group input,
+.pluravue-form-group select,
+.pluravue-form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: white !important;
+    background: white !important;
+    color: #374151;
+    font-family: inherit;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.pluravue-form-group input:focus,
+.pluravue-form-group select:focus,
+.pluravue-form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: white !important;
+}
+
+.pluravue-form-group input:not(:placeholder-shown),
+.pluravue-form-group input[value]:not([value=""]),
+.pluravue-form-group select:not([value=""]),
+.pluravue-form-group textarea:not(:placeholder-shown) {
+    background-color: white !important;
+    background: white !important;
+}
+
+/* Override browser autofill styling */
+.pluravue-form-group input:-webkit-autofill,
+.pluravue-form-group input:-webkit-autofill:hover,
+.pluravue-form-group input:-webkit-autofill:focus,
+.pluravue-form-group input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: #374151 !important;
+    background-color: white !important;
+    background: white !important;
+}
+
+/* Override any browser default styling */
+.pluravue-form-group input[type="text"],
+.pluravue-form-group input[type="date"],
+.pluravue-form-group input[type="tel"],
+.pluravue-form-group select,
+.pluravue-form-group textarea {
+    background-color: white !important;
+    background: white !important;
+}
+
+.pluravue-form-group select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 32px;
+    appearance: none;
+}
+
+.pluravue-form-group textarea {
+    resize: vertical;
+    min-height: 50px;
+}
+
+/* Custom field styling */
+.pluravue-custom-field {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    animation: slideDown 0.3s ease-out;
+}
+
+.pluravue-custom-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.pluravue-custom-field input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: white !important;
+    background: white !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.pluravue-custom-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: white !important;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 100px;
+    }
+}
+
+.pluravue-form-actions {
+    padding: 16px;
+    background-color: #f9fafb;
+    border-radius: 0 0 12px 12px;
+}
+
+.pluravue-send-btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pluravue-send-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.pluravue-send-btn:active {
+    transform: translateY(0);
+}
+
+.pluravue-send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pluravue-send-btn .btn-loading {
+    display: none;
+}
+
+.pluravue-send-btn.loading .btn-text {
+    display: none;
+}
+
+.pluravue-send-btn.loading .btn-loading {
+    display: inline;
+}
+
+/* Status Messages */
+.pluravue-status {
+    margin: 16px 20px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pluravue-status-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.pluravue-status-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.pluravue-status-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+/* Scrollbar Styling */
+.pluravue-popup-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.pluravue-popup-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.pluravue-popup-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.pluravue-popup-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 420px) {
+    .pluravue-popup {
+        width: calc(100vw - 30px);
+        right: -15px;
+        left: 15px;
+    }
+    
+    .pluravue-floating-container {
+        right: 10px;
+        bottom: 10px;
+    }
+    
+    .pluravue-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .pluravue-form-row .pluravue-form-group {
+        margin-bottom: 12px;
+    }
+}
+
+/* Toast Notification Styles */
+.pluravue-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10001;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    max-width: 400px;
+    word-wrap: break-word;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.pluravue-toast-show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.pluravue-toast-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.pluravue-toast-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.pluravue-toast-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+/* Login Screen Styles */
+.pluravue-login-screen {
+    padding: 20px;
+}
+
+.pluravue-login-content {
+    text-align: center;
+}
+
+.pluravue-login-header {
+    margin-bottom: 24px;
+}
+
+.pluravue-login-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 8px 0;
+}
+
+.pluravue-login-header p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.pluravue-login-btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pluravue-login-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.pluravue-login-btn:active {
+    transform: translateY(0);
+}
+
+.pluravue-login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pluravue-login-btn .btn-loading {
+    display: none;
+}
+
+.pluravue-login-btn.loading .btn-text {
+    display: none;
+}
+
+.pluravue-login-btn.loading .btn-loading {
+    display: inline;
+}
+
+.pluravue-login-footer {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.pluravue-test-credentials {
+    font-size: 12px;
+    color: #495057;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.pluravue-test-credentials strong {
+    color: #1f2937;
+}
+
+/* User Info Bar */
+.pluravue-user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 13px;
+}
+
+.pluravue-user-info span {
+    color: #495057;
+    font-weight: 500;
+}
+
+.pluravue-logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pluravue-logout-btn:hover {
+    background: #c82333;
+}
+
+/* Animation for button pulse */
+@keyframes pluravue-pulse {
+    0% {
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.6), 0 0 0 10px rgba(37, 99, 235, 0.1);
+    }
+    100% {
+        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+    }
+}
+
+.pluravue-floating-btn.pulse {
+    animation: pluravue-pulse 2s infinite;
+}

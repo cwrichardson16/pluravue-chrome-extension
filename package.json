@@ -1,0 +1,34 @@
+{
+  "name": "pluravue-chrome-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for sending specialist referral faxes through PluraVue Software",
+  "main": "background.js",
+  "scripts": {
+    "build": "echo 'Building extension...' && npm run validate",
+    "validate": "web-ext lint",
+    "test": "web-ext run --start-url https://example.com",
+    "package": "web-ext build",
+    "dev": "web-ext run --start-url file://$(pwd)/test-page.html",
+    "clean": "rm -rf web-ext-artifacts/ *.zip"
+  },
+  "keywords": [
+    "chrome-extension",
+    "pluravue",
+    "fax",
+    "healthcare",
+    "referral"
+  ],
+  "author": "PluraVue Software",
+  "license": "MIT",
+  "devDependencies": {
+    "web-ext": "^7.8.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/pluravue-chrome-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/pluravue-chrome-extension/issues"
+  },
+  "homepage": "https://github.com/your-username/pluravue-chrome-extension#readme"
+}

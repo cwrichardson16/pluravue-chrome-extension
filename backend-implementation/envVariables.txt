@@ -1,0 +1,12 @@
+# Add these to your .env file
+
+# Extension Configuration
+EXTENSION_ID=your-chrome-extension-id
+FRONTEND_URL=https://your-frontend-domain.com
+
+# Extension-specific settings
+EXTENSION_RATE_LIMIT_WINDOW_MS=900000  # 15 minutes
+EXTENSION_RATE_LIMIT_MAX_REQUESTS=50
+
+# CORS settings for extension
+CORS_ORIGIN_EXTENSION=chrome-extension://your-extension-id

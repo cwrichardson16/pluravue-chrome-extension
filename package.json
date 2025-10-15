@@ -9,7 +9,11 @@
     "test": "web-ext run --start-url https://example.com",
     "package": "web-ext build",
     "dev": "web-ext run --start-url file://$(pwd)/test-page.html",
-    "clean": "rm -rf web-ext-artifacts/ *.zip"
+    "clean": "rm -rf web-ext-artifacts/ *.zip",
+    "precommit": "npm run validate",
+    "prepush": "npm run validate && npm run test",
+    "version": "npm run package && git add web-ext-artifacts/",
+    "postversion": "git push && git push --tags"
   },
   "keywords": [
     "chrome-extension",
